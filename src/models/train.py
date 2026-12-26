@@ -10,6 +10,7 @@ from typing import Any
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
@@ -37,12 +38,27 @@ from src.config import (
 from src.models.mlp import train_mlp
 
 
+def _sklearn_version_tuple() -> tuple[int, int]:
+    parts = sklearn.__version__.split(".")
+    return (int(parts[0]), int(parts[1]))
+
+
+def _make_target_encoder() -> TargetEncoder:
+    """Instancia ``TargetEncoder`` sem ``FutureWarning`` no sklearn >= 1.9."""
+    if _sklearn_version_tuple() >= (1, 9):
+        return TargetEncoder(
+            target_type="binary",
+            cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE),
+        )
+    return TargetEncoder(target_type="binary", random_state=RANDOM_STATE)
+
+
 def make_preprocessor(scale_numeric: bool = False) -> ColumnTransformer:
     """Cria preprocessador com ``TargetEncoder`` nas categóricas (sem leakage no CV)."""
     numeric_transformer: Any = StandardScaler() if scale_numeric else "passthrough"
     return ColumnTransformer(
         [
-            ("te", TargetEncoder(target_type="binary", random_state=RANDOM_STATE), CAT_COLS),
+            ("te", _make_target_encoder(), CAT_COLS),
             ("num", numeric_transformer, NUM_COLS),
         ]
     )

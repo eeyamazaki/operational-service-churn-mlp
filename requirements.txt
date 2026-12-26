@@ -1,14 +1,4 @@
-pandas==2.3.3
-numpy==2.4.3
-scikit-learn==1.8.0
-matplotlib==3.10.8
-seaborn==0.13.2
-xgboost>=2.0
-lightgbm>=4.0
-imbalanced-learn>=0.12
-shap>=0.45
-pyarrow>=15.0
-mlflow>=2.0
-torch>=2.0
+# Sincronizado com pyproject.toml (fonte única da verdade)
+-e .[tracking,dev]
 jupyterlab>=4.0
 ipykernel>=6.0
