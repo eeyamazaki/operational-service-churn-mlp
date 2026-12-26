@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import FEATURE_COLS, FORBIDDEN_LEAKAGE_COLS, PRAZO_MAP, TARGET_COL
+from src.data.schemas import validate_feature_dataset
 
 REINCIDENCIA_WINDOW_DAYS = 90
 
@@ -115,6 +116,9 @@ def build_feature_dataset(df: pd.DataFrame) -> pd.DataFrame:
         null_cols = df_model.isna().sum()
         null_cols = null_cols[null_cols > 0].to_dict()
         raise ValueError(f"Valores nulos inesperados nas features ({null_count}): {null_cols}")
+
+    if len(df_model) > 0:
+        df_model = validate_feature_dataset(df_model)
 
     return df_model
 

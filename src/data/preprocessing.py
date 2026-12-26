@@ -15,8 +15,7 @@ from src.config import (
     STR_COLS,
     TARGET_COL,
 )
-
-INVALID_LIGACAO_ID = "000000000000000"
+from src.data.schemas import INVALID_LIGACAO_ID, validate_cleaned_orders
 
 
 def load_raw_data(path: Path, nrows: int | None = None) -> pd.DataFrame:
@@ -46,7 +45,10 @@ def clean_and_filter(df: pd.DataFrame) -> pd.DataFrame:
 
     out = out.copy()
     out[TARGET_COL] = out["COD_SERVICO_EXECUTADO"].astype(str).str.startswith("3").astype(int)
-    return out.reset_index(drop=True)
+    out = out.reset_index(drop=True)
+    if len(out) > 0:
+        out = validate_cleaned_orders(out)
+    return out
 
 
 def main() -> None:
