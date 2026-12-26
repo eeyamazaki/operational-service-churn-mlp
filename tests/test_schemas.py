@@ -47,5 +47,5 @@ def test_feature_dataset_schema_rejects_out_of_range_and_leakage() -> None:
 
     with_leakage = features.copy()
     with_leakage["DATA_FIM_SERVICO"] = with_leakage["DATA_REG"]
-    with pytest.raises(pa.errors.SchemaError):
+    with pytest.raises((pa.errors.SchemaError, pa.errors.SchemaErrors)):
         validate_feature_dataset(with_leakage)
