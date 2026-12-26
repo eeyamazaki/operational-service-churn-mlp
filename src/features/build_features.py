@@ -46,7 +46,7 @@ def compute_reincidencia_90d(df: pd.DataFrame) -> pd.Series:
     window_ns = np.int64(pd.Timedelta(days=REINCIDENCIA_WINDOW_DAYS).value)
     counts = np.zeros(len(df), dtype=np.int64)
 
-    ts_ns = pd.to_datetime(df["DATA_REG"]).astype("int64").to_numpy()
+    ts_ns = pd.to_datetime(df["DATA_REG"]).astype("datetime64[ns]").astype("int64").to_numpy()
     pos_map = pd.RangeIndex(len(df))
     temp = pd.DataFrame(
         {
